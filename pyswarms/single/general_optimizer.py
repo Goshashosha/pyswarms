@@ -88,6 +88,7 @@ class GeneralOptimizerPSO(SwarmOptimizer):
         ftol=-np.inf,
         ftol_iter=1,
         init_pos=None,
+        seed=None
     ):
         """Initialize the swarm
 
@@ -166,6 +167,9 @@ class GeneralOptimizerPSO(SwarmOptimizer):
         init_pos : numpy.ndarray, optional
             option to explicitly set the particles' initial positions. Set to
             :code:`None` if you wish to generate the particles randomly.
+        seed : int
+            an initial value used to generate a sequence of pseudorandom numbers.
+            Default is :code: `None`.
         """
         super(GeneralOptimizerPSO, self).__init__(
             n_particles,
@@ -177,6 +181,7 @@ class GeneralOptimizerPSO(SwarmOptimizer):
             ftol=ftol,
             ftol_iter=ftol_iter,
             init_pos=init_pos,
+            seed=seed,
         )
         if oh_strategy is None:
             oh_strategy = {}

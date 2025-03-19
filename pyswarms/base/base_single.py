@@ -52,6 +52,7 @@ class SwarmOptimizer(abc.ABC):
         ftol=-np.inf,
         ftol_iter=1,
         init_pos=None,
+        seed=None
     ):
         """Initialize the swarm
 
@@ -89,6 +90,9 @@ class SwarmOptimizer(abc.ABC):
             number of iterations over which the relative error in
             objective_func(best_pos) is acceptable for convergence.
             Default is :code:`1`
+        seed : int
+            an initial value used to generate a sequence of pseudorandom numbers.
+            Default is :code: `None`.
         """
         # Initialize primary swarm attributes
         self.n_particles = n_particles
@@ -99,6 +103,7 @@ class SwarmOptimizer(abc.ABC):
         self.options = options
         self.center = center
         self.ftol = ftol
+        self.seed = seed
 
         try:
             assert ftol_iter > 0 and isinstance(ftol_iter, int)
@@ -209,4 +214,5 @@ class SwarmOptimizer(abc.ABC):
             init_pos=self.init_pos,
             clamp=self.velocity_clamp,
             options=self.options,
+            seed=self.seed
         )

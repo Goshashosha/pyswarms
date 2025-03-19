@@ -22,7 +22,7 @@ rep = Reporter(logger=logging.getLogger(__name__))
 
 
 def generate_swarm(
-    n_particles, dimensions, bounds=None, center=1.00, init_pos=None
+    n_particles, dimensions, bounds=None, center=1.00, init_pos=None, seed=None
 ):
     """Generate a swarm
 
@@ -43,6 +43,9 @@ def generate_swarm(
         option to explicitly set the particles' initial positions. Set to
         :code:`None` if you wish to generate the particles randomly.
         Default is :code:`None`.
+    seed : int
+        an initial value used to generate a sequence of pseudorandom numbers.
+        Default is :code: `None`.
 
     Returns
     -------
@@ -57,6 +60,8 @@ def generate_swarm(
     TypeError
         When the argument passed to bounds is not an iterable.
     """
+    if seed:
+        np.random.seed(seed)
     try:
         if (init_pos is not None) and (bounds is None):
             pos = init_pos
@@ -94,7 +99,7 @@ def generate_swarm(
 
 
 def generate_discrete_swarm(
-    n_particles, dimensions, binary=False, init_pos=None
+    n_particles, dimensions, binary=False, init_pos=None, seed=42
 ):
     """Generate a discrete swarm
 
@@ -110,6 +115,9 @@ def generate_discrete_swarm(
         option to explicitly set the particles' initial positions. Set to
         :code:`None` if you wish to generate the particles randomly.
         Default is :code:`None`
+    seed : int
+        an initial value used to generate a sequence of pseudorandom numbers.
+        Default is :code: `None`.
 
     Returns
     -------
@@ -123,6 +131,8 @@ def generate_discrete_swarm(
     TypeError
         When the argument passed to n_particles or dimensions is incorrect.
     """
+    if seed:
+        np.random.seed(seed)
     try:
         if (init_pos is not None) and binary:
             if not len(np.unique(init_pos)) <= 2:
@@ -194,6 +204,7 @@ def create_swarm(
     center=1.0,
     init_pos=None,
     clamp=None,
+    seed=None,
 ):
     """Abstract the generate_swarm() and generate_velocity() methods
 
@@ -222,6 +233,9 @@ def create_swarm(
         a tuple of size 2 where the first entry is the minimum velocity
         and the second entry is the maximum velocity. It
         sets the limits for velocity clamping.
+    seed : int
+        an initial value used to generate a sequence of pseudorandom numbers.
+        Default is :code: `None`.
 
     Returns
     -------
@@ -230,7 +244,7 @@ def create_swarm(
     """
     if discrete:
         position = generate_discrete_swarm(
-            n_particles, dimensions, binary=binary, init_pos=init_pos
+            n_particles, dimensions, binary=binary, init_pos=init_pos, seed=seed
         )
     else:
         position = generate_swarm(
@@ -239,6 +253,7 @@ def create_swarm(
             bounds=bounds,
             center=center,
             init_pos=init_pos,
+            seed=seed
         )
 
     velocity = generate_velocity(n_particles, dimensions, clamp=clamp)
